@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="270" viewBox="0 0 1160 270" role="img" aria-labelledby="title desc">
+<title id="title">bhanu.digital</title><desc id="desc">The Bhanu.digital wordmark with a custom b monogram and acid-lime punctuation. No tagline.</desc>
+<g transform="translate(0 31) scale(1.55)">
+      <path d="M70 9 L46 25 L46 109 L70 96 Z" fill="#111210"/>
+      <path d="M69 47 C86 42 103 47 115 61 C127 75 131 93 124 107 C119 117 111 122 101 121 C109 112 113 101 112 88 C111 72 98 57 81 53 C76 52 72 52 69 54 Z" fill="#111210"/>
+      <circle cx="82.5" cy="102" r="12" fill="#D7FF36"/>
+    </g><text x="220" y="177" fill="#111210" font-family="EB Garamond, Baskerville, Georgia, 'Times New Roman', serif" font-size="112" font-weight="400" letter-spacing="-2.2">bhanu<tspan fill="#D7FF36">.</tspan>digital</text>
+</svg>

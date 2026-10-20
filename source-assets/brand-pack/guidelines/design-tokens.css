@@ -1,0 +1,12 @@
+:root {
+  --bd-carbon: #111210;
+  --bd-ivory: #F2EFE6;
+  --bd-acid-lime: #D7FF36;
+  --bd-cobalt: #4169FF;
+  --bd-muted: #85867F;
+  --bd-background: var(--bd-carbon);
+  --bd-foreground: var(--bd-ivory);
+  --bd-accent: var(--bd-acid-lime);
+  --bd-serif: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  --bd-sans: Inter, "Helvetica Neue", Arial, sans-serif;
+}
