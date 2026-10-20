@@ -137,15 +137,13 @@ PageSpeed Insights itself can only be run once the site is on a public URL; re-c
 
 ## Deploying to bhanu.digital
 
-The simplest route is **Vercel** (made by the Next.js team; image optimisation works with no setup):
+The site is hosted on **Namecheap shared hosting** (cPanel). GitHub Actions builds it as plain files (`STATIC_EXPORT=1 npm run build` writes `out/`) and uploads them over FTPS on every push to `main`. That workflow is `.github/workflows/deploy.yml`.
 
-1. Push this folder to a GitHub repository.
-2. Import it at vercel.com → New Project. Defaults are correct.
-3. In Project → Settings → Domains, add `bhanu.digital` and `www.bhanu.digital`, then set the DNS records Vercel shows at your domain registrar.
+Setup, the secrets to add, the dry run and how to check a deploy are all in [docs/2026-10-20-deploy-to-namecheap.md](docs/2026-10-20-deploy-to-namecheap.md). Apache settings (404 page, caching, optional HTTPS redirect) live in `public/.htaccess` and deploy with the site.
 
-Any host that runs `next start` on Node also works (Netlify, Render, a VPS). A fully static export is possible but would lose automatic AVIF/WebP image sizing.
+Shared hosting can't resize images on request, so the export ships the already-compressed originals. A Node host such as Vercel would add automatic AVIF/WebP sizing if you ever move.
 
-Not configured (deliberately): analytics, cookie banner, contact form, newsletter. Add them only once they're actually connected; a `/privacy` page will then be needed.
+Not configured (deliberately): analytics, cookie banner, newsletter. Add them only once they're actually connected. A `/privacy` page will be needed for analytics, and is good practice now that the lead form collects details.
 
 ---
 

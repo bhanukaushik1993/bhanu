@@ -8,13 +8,14 @@ import { MetricValue } from "@/components/ui/MetricValue";
 import { Arrow } from "@/components/ui/Arrow";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
+import { isStaticExport } from "@/lib/build";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   const list = showWork ? visibleCaseStudies.map((c) => ({ slug: c.slug })) : [];
   // A static export needs at least one path; the placeholder renders the 404 page.
-  return list.length || process.env.STATIC_PREVIEW !== "1" ? list : [{ slug: "none" }];
+  return list.length || !isStaticExport ? list : [{ slug: "none" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {

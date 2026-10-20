@@ -14,13 +14,14 @@ import { Arrow } from "@/components/ui/Arrow";
 import { InsightCard } from "@/components/ui/InsightCard";
 import { Logo } from "@/components/layout/Logo";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
+import { isStaticExport } from "@/lib/build";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   const list = visibleArticles().map((a) => ({ slug: a.slug }));
   // A static export needs at least one path; the placeholder renders the 404 page.
-  return list.length || process.env.STATIC_PREVIEW !== "1"
+  return list.length || !isStaticExport
     ? list
     : [{ slug: "none" }];
 }

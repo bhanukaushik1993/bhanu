@@ -1,0 +1,88 @@
+# Builds bhanu.digital and uploads it to Namecheap shared hosting over FTPS.
+#
+# Runs on every push to main, or by hand from the Actions tab.
+# It stays a DRY RUN (connects, compares, uploads nothing) until the repository
+# variable NAMECHEAP_DEPLOY_LIVE is set to "true". See docs/2026-10-20-deploy-to-namecheap.md.
+
+name: Deploy to Namecheap
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only: list what would change, upload nothing"
+        type: boolean
+        default: false
+
+# One deploy at a time; a newer push waits instead of cutting an upload short.
+concurrency:
+  group: namecheap-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Add required reviewers to this environment (Settings > Environments) to approve each deploy.
+    environment:
+      name: production
+      url: https://bhanu.digital
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check and lint
+        run: |
+          npm run typecheck
+          npm run lint
+
+      - name: Build the static site
+        run: npm run build
+        env:
+          STATIC_EXPORT: "1"
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Check the build
+        run: |
+          test -f out/index.html || { echo "::error::out/index.html is missing"; exit 1; }
+          test -f out/404.html || { echo "::error::out/404.html is missing"; exit 1; }
+          test -f out/.htaccess || { echo "::error::out/.htaccess is missing"; exit 1; }
+          # Only the public (publishable) Supabase key may ship to browsers.
+          if grep -rIlE 'service_role|sb_secret_' out; then
+            echo "::error::A Supabase secret key appears in the built site. Remove it before deploying."
+            exit 1
+          fi
+          echo "Files to deploy: $(find out -type f | wc -l), total $(du -sh out | cut -f1)"
+
+      - name: Upload to Namecheap (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.NAMECHEAP_FTP_SERVER }}
+          username: ${{ secrets.NAMECHEAP_FTP_USERNAME }}
+          password: ${{ secrets.NAMECHEAP_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./out/
+          # "./" when the FTP account opens straight into the website's folder.
+          # Set the repository variable NAMECHEAP_FTP_SERVER_DIR (e.g. "public_html/") if it doesn't.
+          server-dir: ${{ vars.NAMECHEAP_FTP_SERVER_DIR || './' }}
+          dry-run: ${{ vars.NAMECHEAP_DEPLOY_LIVE != 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+          # Never wipe the server. Only files this workflow uploaded before can be replaced or removed.
+          dangerous-clean-slate: false
+          log-level: standard
