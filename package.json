@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "images": "node scripts/2026-10-18-optimize-images.mjs",
     "check": "npm run typecheck && npm run lint && npm run build"
   },
