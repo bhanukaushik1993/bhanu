@@ -17,6 +17,7 @@ export function VideoStrip() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const playerRef = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState<VideoEntry | null>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
 
   if (!visibleVideos.length) return null;
 
@@ -25,14 +26,19 @@ export function VideoStrip() {
     dialogRef.current?.showModal();
     requestAnimationFrame(() => playerRef.current?.play().catch(() => {}));
   };
+  // Start a hover preview only once the pointer rests on a card, so cards the
+  // cursor merely passes over while the page scrolls don't start decoding video.
   const preview = (el: HTMLVideoElement, on: boolean) => {
+    window.clearTimeout(hoverTimer.current);
+    if (!on) {
+      el.pause();
+      return;
+    }
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (on) {
+    hoverTimer.current = window.setTimeout(() => {
       el.preload = "auto";
       el.play().catch(() => {});
-    } else {
-      el.pause();
-    }
+    }, 180);
   };
 
   return (
@@ -65,8 +71,7 @@ export function VideoStrip() {
       </div>
 
       <ul
-        className="video-rail mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[max(1rem,calc((100vw-var(--container-site))/2+clamp(1rem,0.4rem+3vw,3rem)))] pb-6"
-        data-lenis-prevent
+        className="video-rail mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[max(1rem,calc((100vw-var(--container-site))/2+clamp(1rem,0.4rem+3vw,3rem)))] scroll-px-[max(1rem,calc((100vw-var(--container-site))/2+clamp(1rem,0.4rem+3vw,3rem)))] pb-6"
       >
         {visibleVideos.map((v) => (
           <li key={v.id} className="shrink-0 snap-start">
