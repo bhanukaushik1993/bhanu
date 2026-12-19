@@ -79,7 +79,7 @@ export function VideoStrip() {
               aria-label={`Play video: ${v.title}`}
             >
               <video
-                src={v.src}
+                src={v.preview ?? v.src}
                 poster={v.poster}
                 muted
                 loop
@@ -116,7 +116,7 @@ export function VideoStrip() {
         ref={dialogRef}
         onClose={() => playerRef.current?.pause()}
         aria-label={active ? active.title : "Video"}
-        className="m-auto w-[min(92vw,72rem)] bg-transparent p-0 backdrop:bg-ink/90 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(92vw,30rem)] bg-transparent p-0 backdrop:bg-ink/90 backdrop:backdrop-blur-sm"
       >
         <form method="dialog" className="flex items-center justify-end gap-3 pb-3">
           {active?.linkedinUrl && (
@@ -141,8 +141,12 @@ export function VideoStrip() {
             poster={active.poster}
             controls
             playsInline
-            className="max-h-[80vh] w-full rounded-xl bg-ink"
-          />
+            className="mx-auto max-h-[80vh] w-auto max-w-full rounded-xl bg-ink"
+          >
+            {active.captions && (
+              <track kind="captions" src={active.captions} srcLang="en" label="English" />
+            )}
+          </video>
         )}
       </dialog>
     </section>
