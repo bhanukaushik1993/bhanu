@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { PointerGlow } from "@/components/fx/PointerGlow";
 import { HeroVideo } from "./HeroVideo";
-import poster from "@/assets/hero/2026-12-19-hero-poster.jpg";
+import poster from "@/assets/hero/2026-12-19-career-film-poster.jpg";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
