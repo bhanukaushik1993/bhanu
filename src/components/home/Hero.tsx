@@ -1,28 +1,36 @@
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
+import { PointerGlow } from "@/components/fx/PointerGlow";
 import { HeroVideo } from "./HeroVideo";
 import poster from "@/assets/hero/hero-poster.jpg";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
+/**
+ * Text-led opening screen with a lime glow that follows the pointer, followed
+ * by the video stage: the film starts as an inset card and opens to the full
+ * screen as you scroll (see .video-stage in globals.css).
+ */
 export function Hero() {
   const words = [...site.disciplines, site.disciplines[0]];
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-ink text-paper">
-      <div className="container-site grid min-h-[100svh] grid-cols-1 content-center gap-10 pb-12 pt-28 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-16 lg:pt-32">
-        <div className="lg:col-span-7">
+    <>
+      <section className="hero on-dark grain relative isolate overflow-hidden bg-ink text-paper">
+        <PointerGlow />
+        <span aria-hidden className="hero-glow" />
+        <div className="container-site flex min-h-[92svh] flex-col justify-end pb-14 pt-32 md:pb-20">
           <p
             className="eyebrow enter flex items-center gap-3 text-mute-dark"
             style={d(0.05)}
           >
-            <span className="size-2 rounded-full bg-lime" />
+            <span className="size-2 animate-pulse rounded-full bg-lime" />
             <span>
               {site.name}
-              <span className="hidden sm:inline"> · Marketing leader</span>
+              <span className="hidden sm:inline"> · Head of Marketing &amp; Operations</span>
             </span>
           </p>
 
-          <h1 className="mt-6 font-display text-[clamp(2.6rem,1rem+4.3vw,5.6rem)] leading-[1] md:mt-8">
+          <h1 className="mt-6 max-w-[14ch] font-display text-[clamp(3rem,0.8rem+7.4vw,8.75rem)] leading-[0.95] tracking-[-0.04em] md:mt-8">
             <span className="wipe" style={d(0.1)}>
               I turn marketing
             </span>{" "}
@@ -30,52 +38,58 @@ export function Hero() {
               into <em className="text-lime">measurable</em>
             </span>{" "}
             <span className="wipe" style={d(0.34)}>
-              business growth.
+              growth.
             </span>
           </h1>
 
-          <div
-            className="enter mt-7 flex flex-wrap items-baseline gap-x-3 text-lg md:text-xl"
-            style={d(0.7)}
-          >
-            <span className="text-mute-dark">Working across</span>
-            <span
-              className="kinetic font-semibold tracking-tight text-lime"
-              aria-hidden
+          <div className="mt-10 grid gap-8 border-t border-line-dark pt-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <div
+                className="enter flex flex-wrap items-baseline gap-x-3 text-lg md:text-xl"
+                style={d(0.7)}
+              >
+                <span className="text-mute-dark">Working across</span>
+                <span
+                  className="kinetic font-semibold tracking-tight text-lime"
+                  aria-hidden
+                >
+                  <span>
+                    {words.map((w, i) => (
+                      <span key={`${w}-${i}`}>{w}</span>
+                    ))}
+                  </span>
+                </span>
+                <span className="sr-only">{site.disciplines.join(", ")}</span>
+              </div>
+              <p
+                className="enter mt-4 max-w-xl text-lede text-paper/85"
+                style={d(0.85)}
+              >
+                {site.subheadline}
+              </p>
+            </div>
+            <div
+              className="enter flex flex-wrap gap-3 md:col-span-5 md:justify-end"
+              style={d(1)}
             >
-              <span>
-                {words.map((w, i) => (
-                  <span key={`${w}-${i}`}>{w}</span>
-                ))}
-              </span>
-            </span>
-            <span className="sr-only">{site.disciplines.join(", ")}</span>
-          </div>
-
-          <p
-            className="enter mt-6 max-w-xl text-lede text-paper/85"
-            style={d(0.85)}
-          >
-            {site.subheadline}
-          </p>
-
-          <div className="enter mt-9 flex flex-wrap gap-3" style={d(1)}>
-            <Button href="/contact" connect>
-              Connect with me
-            </Button>
-            <Button href="/about" variant="ghost-dark">
-              More about me
-            </Button>
+              <Button href="/contact" connect>
+                Connect with me
+              </Button>
+              <Button href="/about" variant="ghost-dark">
+                More about me
+              </Button>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div
-          className="enter -mx-[clamp(1rem,0.4rem+3vw,3rem)] sm:mx-0 lg:col-span-5"
-          style={d(0.4)}
-        >
-          <HeroVideo poster={poster} />
+      <section className="video-stage bg-ink" aria-label="Showreel">
+        <div className="video-stage-sticky">
+          <div className="video-stage-frame">
+            <HeroVideo poster={poster} />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

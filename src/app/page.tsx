@@ -3,6 +3,7 @@ import { WhatIDo } from "@/components/home/WhatIDo";
 import { ProofMetrics } from "@/components/home/ProofMetrics";
 import { BrandWall } from "@/components/home/BrandWall";
 import { Testimonials } from "@/components/home/Testimonials";
+import { VideoStrip } from "@/components/home/VideoStrip";
 import { AboutTeaser } from "@/components/home/AboutTeaser";
 import { Principles } from "@/components/home/Principles";
 import { WaysToWork } from "@/components/home/WaysToWork";
@@ -18,9 +19,10 @@ export default function HomePage() {
       <ProofMetrics />
       <BrandWall />
       <Testimonials />
+      <VideoStrip />
       <AboutTeaser />
-      <Principles index="04" />
-      <WaysToWork index="05" />
+      <Principles index="05" />
+      <WaysToWork index="06" />
       <ClosingCta />
     </>
   );

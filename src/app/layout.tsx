@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ConnectDialog } from "@/components/contact/ConnectDialog";
+import { SmoothScroll } from "@/components/fx/SmoothScroll";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <SiteFooter />
         <ConnectDialog />
+        <SmoothScroll />
       </body>
     </html>
   );

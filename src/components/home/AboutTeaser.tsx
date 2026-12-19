@@ -39,7 +39,7 @@ export function AboutTeaser() {
             photo.showOnSite ? "md:col-span-6 md:col-start-7" : "md:col-span-8"
           }
         >
-          <SectionLabel index="03" className="reveal">
+          <SectionLabel index="04" className="reveal">
             About
           </SectionLabel>
           <h2 id="about-title" className="reveal mt-8 font-display text-h2">

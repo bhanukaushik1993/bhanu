@@ -69,20 +69,21 @@ export default function AboutPage() {
             </p>
             <p className="reveal">
               My career began as a project engineer at Wipro. That engineering
-              foundation still shapes how I think about systems, data and
-              process. At MyThemeShop I moved into digital marketing: SEO,
-              affiliate growth and campaigns.
+              foundation is why I measure before I spend. At MyThemeShop, the
+              team behind Rank Math SEO, I moved into digital marketing:
+              affiliates, campaigns and a product launch.
             </p>
             <p className="reveal">
-              At BML Munjal University I worked on brand positioning and digital
-              growth for a higher-education brand. At the Graduate Management
-              Admission Council (GMAC), I built marketing analytics, paid media,
-              SEO and executive reporting capability.
+              At BML Munjal University I helped take a regional university
+              national. At the Graduate Management Admission Council (GMAC),
+              the people behind the GMAT and mba.com, I went from running SEO
+              to owning marketing and analytics for India and South Asia.
             </p>
             <p className="reveal">
-              Today I&apos;m Head of Digital Marketing at GrowthTrack Info Tech,
-              where I lead a large team and spend my days on growth strategy,
-              operations and putting AI to good use.
+              Today I&apos;m Head of Marketing &amp; Operations at GrowthTrack
+              Info Tech, a growth agency for universities and education brands.
+              I report to the CEO, lead a large team and spend my days on growth
+              strategy, client delivery and putting AI to good use.
             </p>
             <div className="reveal flex flex-wrap gap-3 pt-4">
               <Button href="/contact" connect variant="ink">
