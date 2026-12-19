@@ -99,18 +99,18 @@ export function HeroVideo({ poster }: { poster: StaticImageData }) {
               {small ? (
                 <>
                   <source
-                    src="/media/2026-12-19-career-film-480.webm"
+                    src="/media/2026-12-19-career-film-v2-480.webm"
                     type='video/webm; codecs="av01.0.04M.08"'
                   />
-                  <source src="/media/2026-12-19-career-film-480.mp4" type="video/mp4" />
+                  <source src="/media/2026-12-19-career-film-v2-480.mp4" type="video/mp4" />
                 </>
               ) : (
                 <>
                   <source
-                    src="/media/2026-12-19-career-film-720.webm"
+                    src="/media/2026-12-19-career-film-v2-720.webm"
                     type='video/webm; codecs="av01.0.05M.08"'
                   />
-                  <source src="/media/2026-12-19-career-film-720.mp4" type="video/mp4" />
+                  <source src="/media/2026-12-19-career-film-v2-720.mp4" type="video/mp4" />
                 </>
               )}
             </>
@@ -167,7 +167,7 @@ export function HeroVideo({ poster }: { poster: StaticImageData }) {
           preload="none"
           poster={poster.src}
           className="aspect-video w-full bg-ink"
-          src="/media/reel-720.mp4"
+          src="/media/2026-12-19-career-film-v2-sound-720.mp4"
         />
       </dialog>
     </div>
