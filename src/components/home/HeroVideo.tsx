@@ -99,18 +99,18 @@ export function HeroVideo({ poster }: { poster: StaticImageData }) {
               {small ? (
                 <>
                   <source
-                    src="/media/hero-480.webm"
+                    src="/media/2026-12-19-hero-480.webm"
                     type='video/webm; codecs="av01.0.04M.08"'
                   />
-                  <source src="/media/hero-480.mp4" type="video/mp4" />
+                  <source src="/media/2026-12-19-hero-480.mp4" type="video/mp4" />
                 </>
               ) : (
                 <>
                   <source
-                    src="/media/hero-720.webm"
+                    src="/media/2026-12-19-hero-720.webm"
                     type='video/webm; codecs="av01.0.05M.08"'
                   />
-                  <source src="/media/hero-720.mp4" type="video/mp4" />
+                  <source src="/media/2026-12-19-hero-720.mp4" type="video/mp4" />
                 </>
               )}
             </>
@@ -118,7 +118,7 @@ export function HeroVideo({ poster }: { poster: StaticImageData }) {
         </video>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-3 bg-gradient-to-t from-ink/80 to-transparent p-3 text-xs text-paper sm:text-sm md:p-8">
+      <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-end gap-3 bg-gradient-to-t from-ink/80 to-transparent p-3 text-xs text-paper sm:text-sm md:p-8">
         <button
           type="button"
           onClick={openReel}
