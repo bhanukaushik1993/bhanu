@@ -11,14 +11,14 @@ const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
  * by the video stage: the film starts as an inset card and opens to the full
  * screen as you scroll (see .video-stage in globals.css).
  */
-export function Hero() {
+export function Hero({ children }: { children?: React.ReactNode }) {
   const words = [...site.disciplines, site.disciplines[0]];
   return (
     <>
       <section className="hero on-dark grain relative isolate overflow-hidden bg-ink text-paper">
         <PointerGlow />
         <span aria-hidden className="hero-glow" />
-        <div className="container-site flex min-h-[92svh] flex-col justify-end pb-14 pt-32 md:pb-20">
+        <div className="container-site flex min-h-[72svh] flex-col justify-end pb-10 pt-32 md:pb-12">
           <p
             className="eyebrow enter flex items-center gap-3 text-mute-dark"
             style={d(0.05)}
@@ -82,6 +82,8 @@ export function Hero() {
           </div>
         </div>
       </section>
+
+      {children}
 
       <section className="video-stage bg-ink" aria-label="Showreel">
         <div className="video-stage-sticky">

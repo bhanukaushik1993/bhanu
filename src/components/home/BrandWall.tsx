@@ -14,7 +14,7 @@ export function BrandWall() {
       <div className="container-site">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <SectionLabel index="02" className="reveal">
+            <SectionLabel index="03" className="reveal">
               Brands
             </SectionLabel>
             <h2 id="brands-title" className="reveal mt-8 font-display text-h2">

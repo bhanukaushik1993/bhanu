@@ -37,21 +37,21 @@ export function VideoStrip() {
 
   return (
     <section
-      className="on-dark overflow-hidden bg-ink py-24 text-paper md:py-32"
+      className="on-dark overflow-hidden bg-ink pb-20 pt-4 text-paper md:pb-28"
       aria-labelledby="watch-title"
     >
       <div className="container-site grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
-          <SectionLabel index="03" tone="dark" className="reveal">
+          <SectionLabel index="01" tone="dark">
             Watch
           </SectionLabel>
-          <h2 id="watch-title" className="reveal mt-8 font-display text-h2">
-            Short videos, <em className="text-lime">straight talk</em>.
+          <h2 id="watch-title" className="mt-6 font-display text-h3 md:text-h2">
+            Perspectives on marketing, growth <em className="text-lime">and AI</em>
           </h2>
         </div>
-        <p className="reveal text-lede text-mute-dark md:col-span-5">
-          Things I&apos;ve learned about marketing, growth and AI, first shared
-          on LinkedIn.{" "}
+        <p className="text-lede text-mute-dark md:col-span-5">
+          Short takes from my LinkedIn on what is working in marketing right
+          now, each under three minutes.{" "}
           <a
             href={site.social.linkedin}
             target="_blank"
@@ -65,11 +65,11 @@ export function VideoStrip() {
       </div>
 
       <ul
-        className="video-rail mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[max(1rem,calc((100vw-var(--container-site))/2+clamp(1rem,0.4rem+3vw,3rem)))] pb-6"
+        className="video-rail mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[max(1rem,calc((100vw-var(--container-site))/2+clamp(1rem,0.4rem+3vw,3rem)))] pb-6"
         data-lenis-prevent
       >
         {visibleVideos.map((v) => (
-          <li key={v.id} className="reveal shrink-0 snap-start">
+          <li key={v.id} className="shrink-0 snap-start">
             <button
               type="button"
               onClick={() => open(v)}

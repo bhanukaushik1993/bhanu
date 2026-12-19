@@ -14,12 +14,13 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={[personSchema(), websiteSchema()]} />
-      <Hero />
+      <Hero>
+        <VideoStrip />
+      </Hero>
       <WhatIDo />
       <ProofMetrics />
       <BrandWall />
       <Testimonials />
-      <VideoStrip />
       <AboutTeaser />
       <Principles index="05" />
       <WaysToWork index="06" />

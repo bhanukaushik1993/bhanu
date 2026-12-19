@@ -13,7 +13,7 @@ export function ProofMetrics() {
       <span aria-hidden className="proof-orb" />
       <div className="container-site relative">
         <div className="grid gap-8 md:grid-cols-12">
-          <SectionLabel index="01" tone="dark" className="reveal md:col-span-3">
+          <SectionLabel index="02" tone="dark" className="reveal md:col-span-3">
             Proof
           </SectionLabel>
           <h2
