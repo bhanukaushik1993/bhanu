@@ -2,6 +2,7 @@ import { visibleBrands } from "@/content/brands";
 import { disclosure } from "@/content/site";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Arrow } from "@/components/ui/Arrow";
+import { PointerGlow } from "@/components/fx/PointerGlow";
 
 export function BrandWall() {
   const brands = visibleBrands();
@@ -13,7 +14,7 @@ export function BrandWall() {
       <div className="container-site">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <SectionLabel index="02" className="reveal">
+            <SectionLabel index="03" className="reveal">
               Brands
             </SectionLabel>
             <h2 id="brands-title" className="reveal mt-8 font-display text-h2">
@@ -26,7 +27,8 @@ export function BrandWall() {
           </p>
         </div>
 
-        <ul className="mt-14 grid grid-cols-2 gap-px border border-line-light bg-line-light sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+        <ul className="brand-grid mt-14 grid grid-cols-2 gap-px border border-line-light bg-line-light sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          <PointerGlow as="li" />
           {brands.map((b) => (
             <li
               key={b.slug}

@@ -24,6 +24,8 @@ export type CareerEntry = Approval & {
   start: string; // "May 2015"
   end: string; // "June 2016" | "Present"
   startYear: number;
+  /** Earlier roles held at the same organisation, newest first. */
+  earlierRoles?: { role: string; start: string; end: string }[];
   summary: string;
   focus: string[];
   link?: string;
@@ -85,3 +87,10 @@ export type Pathway = {
 };
 
 export type Principle = { title: string; body: string };
+
+export type Credential = {
+  title: string;
+  issuer: string;
+  year: number;
+  kind: "degree" | "certification";
+};

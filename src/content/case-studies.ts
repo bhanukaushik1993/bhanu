@@ -243,7 +243,7 @@ export const caseStudies: CaseStudy[] = [
     organisation: "GrowthTrack Info Tech",
     industry: "Marketing services",
     relationship: "employer",
-    role: "Head of Digital Marketing",
+    role: "Head of Marketing & Operations",
     period: "April 2026 to present",
     art: "orbit",
     context: [

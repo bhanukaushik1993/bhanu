@@ -74,15 +74,13 @@ export function HeroVideo({ poster }: { poster: StaticImageData }) {
   };
 
   return (
-    <div className="relative">
-      <div className="hero-video relative aspect-video overflow-hidden bg-ink [mask-image:radial-gradient(ellipse_at_center,black_62%,transparent_100%)]">
+    <div className="relative h-full w-full">
+      <div className="hero-video absolute inset-0 overflow-hidden bg-ink">
         <Image
           src={poster}
           alt=""
-          priority
-          fetchPriority="high"
           quality={70}
-          sizes="(min-width: 1024px) 42vw, 100vw"
+          sizes="100vw"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <video
@@ -101,18 +99,18 @@ export function HeroVideo({ poster }: { poster: StaticImageData }) {
               {small ? (
                 <>
                   <source
-                    src="/media/hero-480.webm"
+                    src="/media/2026-12-19-career-film-v2-480.webm"
                     type='video/webm; codecs="av01.0.04M.08"'
                   />
-                  <source src="/media/hero-480.mp4" type="video/mp4" />
+                  <source src="/media/2026-12-19-career-film-v2-480.mp4" type="video/mp4" />
                 </>
               ) : (
                 <>
                   <source
-                    src="/media/hero-720.webm"
+                    src="/media/2026-12-19-career-film-v2-720.webm"
                     type='video/webm; codecs="av01.0.05M.08"'
                   />
-                  <source src="/media/hero-720.mp4" type="video/mp4" />
+                  <source src="/media/2026-12-19-career-film-v2-720.mp4" type="video/mp4" />
                 </>
               )}
             </>
@@ -120,7 +118,7 @@ export function HeroVideo({ poster }: { poster: StaticImageData }) {
         </video>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3 px-[clamp(1rem,0.4rem+3vw,3rem)] text-sm sm:px-1">
+      <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-end gap-3 bg-gradient-to-t from-ink/80 to-transparent p-3 text-xs text-paper sm:text-sm md:p-8">
         <button
           type="button"
           onClick={openReel}
@@ -144,7 +142,7 @@ export function HeroVideo({ poster }: { poster: StaticImageData }) {
           <button
             type="button"
             onClick={togglePause}
-            className="rounded-full px-3 py-2 text-mute-dark transition-colors hover:text-paper"
+            className="hidden rounded-full px-3 py-2 text-mute-dark transition-colors hover:text-paper sm:inline-flex"
           >
             {paused ? "Play animation" : "Pause animation"}
           </button>
@@ -169,7 +167,7 @@ export function HeroVideo({ poster }: { poster: StaticImageData }) {
           preload="none"
           poster={poster.src}
           className="aspect-video w-full bg-ink"
-          src="/media/reel-720.mp4"
+          src="/media/2026-12-19-career-film-v2-sound-720.mp4"
         />
       </dialog>
     </div>
