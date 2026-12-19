@@ -65,7 +65,7 @@ export function VideoStrip() {
       </div>
 
       <ul
-        className="video-rail mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[max(1rem,calc((100vw-var(--container,80rem))/2+1rem))] pb-6"
+        className="video-rail mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[max(1rem,calc((100vw-var(--container-site))/2+clamp(1rem,0.4rem+3vw,3rem)))] pb-6"
         data-lenis-prevent
       >
         {visibleVideos.map((v) => (
